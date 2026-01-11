@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .password-check{
+            color:gray;
+            font-weight: bold;
+        }
+        form{
+            margin: 50px auto;
+            width: 400px;
+            height: 400px;
+            text-align: center;
+            padding-top:50px ;
+            background-color: aqua;
+            border-radius: 5px;
+            box-shadow: 1px 1px 10px black;
+        }
+        form p:nth-child(3){
+            display: grid;
+            
+        }
+    </style>
+</head>
+<body>
+    <form>
+        <p>
+            <label for="password">Password</label>
+            <input id="password" type="text" name="password"  id="password" onkeyup="passCheck(this.value)">
+        </p>
+        <p>
+            <label for="confirm_password">confirm password</label>
+            <input id="confirm_password" type="password"name="confirm_password" onkeyup="passCheck(this.value)">
+        </p>
+        <p>
+            <label class="password-check">8 characters</label>
+            <label class="password-check">1 lowercase</label>
+            <label class="password-check">1 upercase character</label>
+            <label class="password-check">1 numerical character</label>
+            <label class="password-check">1 special character</label>
+            <label class="password-check">Match password</label>
+        </p>
+        <p>
+            <error id="alert-caps"></error>
+        </p>
+    </form>
+</body>
+ <script>
+
+    function passCheck(data){
+        var password=document.getElementById("password")
+        var confirm_password=document.getElementById("confirm_password")
+        var passClass = document.getElementsByClassName('password-check');
+        const lowercase = new RegExp('(?=.*[a-z])');
+        const uppercase = new RegExp('(?=.*[A-Z])');
+        const number = new RegExp('(?=.*[0-9])');
+        const specialchar = new RegExp('(?=.*[!@#\$%\^&\*])');
+        const eightchar = new RegExp('(?=.{8,})');
+
+        if (eightchar.test(data)){
+                passClass[0].style.color = "green";
+        }else{
+            passClass[0].style.color = "grey";
+        }
+        if (uppercase.test(data)){
+                passClass[2].style.color = "green";
+        }else{
+            passClass[2].style.color = "grey";
+        }
+        if (number.test(data)){
+                passClass[3].style.color = "green";
+        }else{
+            passClass[3].style.color = "grey";
+        }
+        if (specialchar.test(data)){
+                passClass[4].style.color = "green";
+        }else{
+            passClass[4].style.color = "grey";
+        }
+        if (lowercase.test(data)){
+                passClass[1].style.color = "green";
+        }else{
+            passClass[1].style.color = "grey";
+        }
+        if(password.value===confirm_password.value){
+            passClass[5].style.color="green"
+        }else{
+             passClass[5].style.color="grey"
+        }
+    }
+ </script>
+</html>
